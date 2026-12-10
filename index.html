@@ -128,7 +128,10 @@
         <textarea id="wpOutput" class="wp-box" readonly></textarea>
         <div class="btn-group">
             <button class="btn-copy" onclick="copyText()">📋 Copy Caption</button>
-            <button class="btn-wp" onclick="shareWhatsApp()">📲 Share on WhatsApp</button>
+            <a id="wpShareLink" href="https://whatsapp.com" target="_blank" style="flex: 1; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 14px; color: #fff; background: #25d366; text-align: center; text-decoration: none; display: inline-block;">
+    📲 Share on WhatsApp
+</a>
+
         </div>
     </div>
 </div>
@@ -310,6 +313,11 @@
                      wpGroup;
 
         document.getElementById("wpOutput").value = text;
+                const wpLinkBtn = document.getElementById("wpShareLink");
+        if (wpLinkBtn) {
+            wpLinkBtn.href = "https://whatsapp.com" + encodeURIComponent(text);
+        }
+
     }
 
     function updateAll() {
