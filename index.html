@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs Update - WhatsApp Poster & Format Maker</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #eef2f6; margin: 0; padding: 15px; }
+        .header { background: #0a1d56; color: #fff; text-align: center; padding: 12px; border-radius: 8px; margin-bottom: 15px; }
+        .header h1 { margin: 0; font-size: 22px; }
+        .container { max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; gap: 20px; }
+        .box { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); flex: 1; min-width: 340px; }
+        h2 { margin-top: 0; color: #0a1d56; border-bottom: 2px solid #ffcc00; padding-bottom: 6px; font-size: 18px; }
+        label { display: block; margin-top: 10px; font-weight: bold; font-size: 13px; color: #333; }
+        input, select, textarea { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
+        .row { display: flex; gap: 10px; }
+        .row div { flex: 1; }
+        canvas { width: 100%; height: auto; border: 2px solid #0a1d56; border-radius: 6px; margin-top: 10px; background: #fff; }
+        .wp-box { height: 310px; background: #111b21; color: #e9edef; font-family: sans-serif; line-height: 1.5; margin-top: 10px; resize: vertical; }
+        .btn-group { display: flex; gap: 10px; margin-top: 12px; }
+        button { flex: 1; padding: 12px; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; color: #fff; }
+        .btn-dl { background: #d90429; }
+        .btn-copy { background: #0056b3; }
+        .btn-wp { background: #25d366; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📲 JOBS UPDATE — WhatsApp Poster & Post Generator</h1>
+</div>
+
+<div class="container">
+    <div class="box">
+        <h2>1. Details Bharein</h2>
+
+        <div class="row">
+            <div>
+                <label>Category:</label>
+                <select id="catType" oninput="updateAll()">
+                    <option value="job">📢 New Govt Job</option>
+                    <option value="admit">🎟️ Admit Card Out</option>
+                    <option value="result">🏆 Result / Answer Key</option>
+                </select>
+            </div>
+            <div>
+                <label>Right Side Photo/Logo:</label>
+                <input type="file" id="imgUpload" accept="image/*" onchange="handleImageUpload(event)">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>Poster Main Title:</label>
+                <input type="text" id="mainTitle" value="CG पुलिस भर्ती" oninput="updateAll()">
+            </div>
+            <div style="max-width: 110px;">
+                <label>Year / Badge:</label>
+                <input type="text" id="yearText" value="2026" oninput="updateAll()">
+            </div>
+        </div>
+
+        <label>Poster Sub-Title (Blue Strip):</label>
+        <input type="text" id="subTitle" value="CG Police Constable Recruitment (5967 Post)" oninput="updateAll()">
+
+        <div class="row">
+            <div>
+                <label>Point 1:</label>
+                <input type="text" id="p1" value="कुल पद: 5967" oninput="updateAll()">
+            </div>
+            <div>
+                <label>Point 2:</label>
+                <input type="text" id="p2" value="योग्यता: 10वीं / 12वीं पास" oninput="updateAll()">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>Point 3:</label>
+                <input type="text" id="p3" value="आयु सीमा: 18 - 28 वर्ष" oninput="updateAll()">
+            </div>
+            <div>
+                <label>Point 4 (Last Date):</label>
+                <input type="text" id="p4" value="अंतिम तिथि: 15/01/2027" oninput="updateAll()">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>Yellow Button Text:</label>
+                <input type="text" id="btnText" value="Online Apply" oninput="updateAll()">
+            </div>
+            <div>
+                <label>Top Badge Tag:</label>
+                <input type="text" id="topTag" value="छत्तीसगढ़ शासन" oninput="updateAll()">
+            </div>
+        </div>
+
+        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
+
+        <label>WhatsApp Headline:</label>
+        <input type="text" id="wpHeadline" value="CG पुलिस कांस्टेबल भर्ती 2026, ऑनलाइन आवेदन शुरू" oninput="updateAll()">
+
+        <label>Special Highlight Note (📍):</label>
+        <input type="text" id="wpNote" value="10वीं / 12वीं पास युवाओं के लिए सुनहरा अवसर" oninput="updateAll()">
+
+        <label>Job ID (Aapki Website ke liye):</label>
+        <input type="text" id="jobId" value="cg-police" oninput="updateAll()">
+
+        <label>Aapki Live Website Link:</label>
+        <input type="text" id="baseUrl" value="https://workers.dev" oninput="updateAll()">
+
+        <label>WhatsApp Channel Link:</label>
+        <input type="text" id="wpChannel" value="https://whatsapp.com" oninput="updateAll()">
+
+        <label>WhatsApp Group Link:</label>
+        <input type="text" id="wpGroup" value="https://whatsapp.com" oninput="updateAll()">
+    </div>
+
+    <div class="box">
+        <h2>2. Live Poster (1200x675 HD)</h2>
+        <canvas id="posterCanvas" width="1200" height="675"></canvas>
+        <div class="btn-group">
+            <button class="btn-dl" onclick="downloadPoster()">⬇️ Download Poster Image</button>
+        </div>
+
+        <h2 style="margin-top: 20px;">3. WhatsApp Message Format</h2>
+        <textarea id="wpOutput" class="wp-box" readonly></textarea>
+        <div class="btn-group">
+            <button class="btn-copy" onclick="copyText()">📋 Copy Caption</button>
+            <button class="btn-wp" onclick="shareWhatsApp()">📲 Share on WhatsApp</button>
+        </div>
+    </div>
+</div>
+<script>
+    let uploadedImg = null;
+
+    function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() { uploadedImg = img; drawPoster(); };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function drawPoster() {
+        const canvas = document.getElementById("posterCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const mainTitle = document.getElementById("mainTitle").value;
+        const yearText = document.getElementById("yearText").value;
+        const subTitle = document.getElementById("subTitle").value;
+        const points = [document.getElementById("p1").value, document.getElementById("p2").value, document.getElementById("p3").value, document.getElementById("p4").value];
+        const btnText = document.getElementById("btnText").value;
+        const topTag = document.getElementById("topTag").value;
+
+        const bgGrad = ctx.createLinearGradient(0, 0, 1200, 675);
+        bgGrad.addColorStop(0, "#ffffff");
+        bgGrad.addColorStop(1, "#dbeafe");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1200, 675);
+
+        ctx.beginPath();
+        ctx.arc(120, 115, 82, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#15803d";
+        ctx.stroke();
+
+        ctx.fillStyle = "#0a1d56";
+        ctx.font = "bold 21px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(topTag, 120, 108);
+        ctx.fillStyle = "#dc2626";
+        ctx.font = "bold 19px Arial";
+        ctx.fillText("JOBS UPDATE", 120, 138);
+
+        ctx.fillStyle = "#0a1d56";
+        ctx.font = "bold 80px Arial";
+        ctx.fillText(mainTitle, 680, 120);
+
+        ctx.fillStyle = "#dc2626";
+        roundRect(ctx, 520, 148, 320, 92, 15, true, false);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 74px Arial";
+        ctx.fillText(yearText, 680, 220);
+
+        ctx.fillStyle = "#0a1d56";
+        roundRect(ctx, 35, 265, 1130, 72, 12, true, false);
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 40px Arial";
+        ctx.fillText(subTitle, 600, 315);
+
+        ctx.textAlign = "left";
+        let startY = 410;
+        points.forEach((pt) => {
+            if (pt.trim() !== "") {
+                ctx.beginPath();
+                ctx.arc(68, startY - 12, 19, 0, Math.PI * 2);
+                ctx.fillStyle = "#16a34a";
+                ctx.fill();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 23px Arial";
+                ctx.fillText("✔", 58, startY - 4);
+
+                ctx.fillStyle = "#111827";
+                ctx.font = "bold 34px Arial";
+                ctx.fillText(pt, 104, startY);
+                startY += 65;
+            }
+        });
+
+        ctx.fillStyle = "#facc15";
+        roundRect(ctx, 520, 525, 380, 95, 48, true, false);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#ca8a04";
+        ctx.stroke();
+
+        ctx.fillStyle = "#b91c1c";
+        ctx.font = "bold 46px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(btnText, 710, 588);
+
+        if (uploadedImg) {
+            ctx.save();
+            roundRect(ctx, 925, 365, 225, 225, 16, false, false);
+            ctx.clip();
+            ctx.drawImage(uploadedImg, 925, 365, 225, 225);
+            ctx.restore();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#0a1d56";
+            roundRect(ctx, 925, 365, 225, 225, 16, false, true);
+        } else {
+            ctx.fillStyle = "#1e293b";
+            roundRect(ctx, 930, 375, 215, 160, 14, true, false);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(945, 390, 185, 130);
+            ctx.fillStyle = "#0a1d56";
+            ctx.font = "bold 32px Arial";
+            ctx.fillText("APPLY", 1037, 448);
+            ctx.fillStyle = "#16a34a";
+            ctx.font = "bold 26px Arial";
+            ctx.fillText("ONLINE", 1037, 485);
+            ctx.fillStyle = "#475569";
+            ctx.fillRect(1017, 535, 40, 25);
+            ctx.fillRect(987, 560, 100, 12);
+        }
+
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = "#0a1d56";
+        ctx.strokeRect(5, 5, 1190, 665);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+        if (fill) ctx.fill();
+        if (stroke) ctx.stroke();
+    }
+
+    function generateCaption() {
+        const cat = document.getElementById("catType").value;
+        const headline = document.getElementById("wpHeadline").value;
+        const subTitle = document.getElementById("subTitle").value;
+        const p1 = document.getElementById("p1").value;
+        const p2 = document.getElementById("p2").value;
+        const p4 = document.getElementById("p4").value;
+        const note = document.getElementById("wpNote").value;
+        const jobId = document.getElementById("jobId").value.trim();
+        const baseUrl = document.getElementById("baseUrl").value.replace(/\/$/, "");
+        const wpChannel = document.getElementById("wpChannel").value;
+        const wpGroup = document.getElementById("wpGroup").value;
+
+        const fullLink = jobId ? baseUrl + "/details.html?id=" + jobId : baseUrl;
+
+        let icon = "📢";
+        let actionText = "ऑनलाइन आवेदन 🔗 लिंक";
+        if (cat === "admit") { icon = "🎟️"; actionText = "एडमिट कार्ड डाउनलोड 🔗 लिंक"; }
+        if (cat === "result") { icon = "🏆"; actionText = "रिजल्ट / पीडीएफ डाउनलोड 🔗 लिंक"; }
+
+        const text = icon + " *" + headline + "* " + icon + "\n" +
+                     "_" + subTitle + "_\n\n" +
+                     "✅ " + p1 + "\n" +
+                     "✅ " + p2 + "\n" +
+                     "⏳ " + p4 + "\n\n" +
+                     "📍 *" + actionText + "*\n" +
+                     "➖➖👇🏻👇🏻👇🏻➖➖\n" +
+                     fullLink + "\n" +
+                     "➖➖👆🏻👆🏻👆🏻➖➖\n" +
+                     "_" + note + "_\n\n" +
+                     "━━━━━━━━━━━━━━━━━━\n" +
+                     "📢 *WhatsApp Channel Follow करें:*\n" +
+                     wpChannel + "\n\n" +
+                     "💬 *WhatsApp Group Join करें:*\n" +
+                     wpGroup;
+
+        document.getElementById("wpOutput").value = text;
+    }
+
+    function updateAll() {
+        drawPoster();
+        generateCaption();
+    }
+
+    function downloadPoster() {
+        const canvas = document.getElementById("posterCanvas");
+        const link = document.createElement("a");
+        link.download = "jobs-update-poster.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    }
+
+    function copyText() {
+        const box = document.getElementById("wpOutput");
+        box.select();
+        navigator.clipboard.writeText(box.value);
+        alert("WhatsApp Format Copy ho gaya hai! Ab WhatsApp par Poster ke saath paste karein.");
+    }
+
+            function shareWhatsApp() {
+        const text = encodeURIComponent(document.getElementById("wpOutput").value);
+        window.open("https://whatsapp.com" + text, "_blank");
+    }
+
+
+    window.onload = updateAll;
+</script>
+
+</body>
+</html>
